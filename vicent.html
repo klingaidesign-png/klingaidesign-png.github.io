@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張惟翔 Vincent Chang | 數位科技精品實踐家</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for visual elements -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b111e; /* Deep dark background */
+            color: #e5e7eb; /* Light grey text */
+            scroll-behavior: smooth; /* 啟用平滑滾動 */
+        }
+        /* 定義 Tailwind 動畫 */
+        @keyframes pulse-slow {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s infinite ease-in-out;
+        }
+
+        .hero-bg {
+            /* Abstract digital design mimicking the image */
+            background-color: #1a202c;
+            background-image: linear-gradient(135deg, rgba(14, 25, 45, 1) 0%, rgba(20, 30, 50, 1) 50%, rgba(14, 25, 45, 1) 100%);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 2.5rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #3b82f6; /* Blue accent */
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 70%;
+            height: 4px;
+            background-color: #f59e0b; /* Yellow accent */
+            border-radius: 2px;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(0);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 導航列 (Navigation Bar) -->
+    <nav class="bg-[#101725] shadow-xl sticky top-0 z-50 transition duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-2xl font-extrabold text-white">張惟翔 <span class="text-blue-500">VC</span></span>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center" id="nav-links">
+                    <a href="#about" class="nav-link text-gray-300 hover:text-blue-400 font-medium transition duration-300 transform hover:scale-105">關於我</a>
+                    <a href="#achievement" class="nav-link text-gray-300 hover:text-blue-400 font-medium transition duration-300 transform hover:scale-105">傑出成就</a>
+                    <a href="#contribution" class="nav-link text-gray-300 hover:text-blue-400 font-medium transition duration-300 transform hover:scale-105">基層奉獻</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-blue-400 font-medium transition duration-300 transform hover:scale-105">聯繫方式</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 頂部英雄區 (Hero Section) -->
+    <header id="hero" class="hero-bg py-20 sm:py-32 overflow-hidden shadow-2xl shadow-blue-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between">
+            
+            <!-- 左側: 肖像與核心資訊 -->
+            <div class="lg:w-1/2 text-center lg:text-left reveal">
+                <!-- 使用專業人物佔位圖 -->
+                <img class="w-40 h-40 rounded-full mx-auto lg:mx-0 ring-4 ring-blue-500 shadow-2xl mb-6 object-cover transform transition duration-500 hover:scale-105" 
+                     src="https://placehold.co/160x160/2563eb/ffffff?text=張惟翔+總經理" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/160x160/2563eb/ffffff?text=VC+PRO';"
+                     alt="張惟翔總經理照片">
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-2">張惟翔 Vincent Chang</h1>
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-400 mb-4">Digital Innovation Architect</h2>
+                <p class="text-lg text-gray-400 font-light mb-8 italic">
+                    中華民國115年青年獎章候選人 | **基層奉獻**類別
+                </p>
+                <div class="flex justify-center lg:justify-start space-x-4">
+                    <a href="#achievement" class="nav-link bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                        探索成就
+                    </a>
+                    <a href="#contribution" class="nav-link bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold py-3 px-6 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                        基層奉獻
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右側: 抽象數位圖像 (Placeholder to mimic image) -->
+            <div class="hidden lg:block lg:w-1/2 mt-10 lg:mt-0 opacity-70 reveal">
+                <svg viewBox="0 0 500 300" class="w-full h-auto animate-pulse-slow" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="100%" height="100%" fill="transparent" />
+                    <circle cx="250" cy="150" r="100" fill="url(#blueGradient)" opacity="0.1"/>
+                    <path d="M 50 50 C 150 0, 350 0, 450 50" stroke="#3b82f6" fill="transparent" stroke-width="2" stroke-dasharray="10 5" />
+                    <path d="M 50 250 C 150 300, 350 300, 450 250" stroke="#f59e0b" fill="transparent" stroke-width="2" stroke-dasharray="10 5" />
+                    <line x1="250" y1="50" x2="250" y2="250" stroke="#93c5fd" stroke-width="1.5" />
+                    <circle cx="250" cy="150" r="10" fill="#f59e0b" class="animate-ping" />
+                    <path d="M 250 150 L 100 100 L 150 200 Z" fill="#3b82f6" opacity="0.3" />
+                </svg>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 關於我 (About Me) - 強化卡片資訊 -->
+    <section id="about" class="py-16 sm:py-24 bg-[#0b111e]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center mx-auto">關於我 | 創新驅動，資訊賦能</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10 reveal">
+                
+                <!-- 卡片 1: 核心職位與集團背景 -->
+                <div class="bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-gray-700">
+                    <div class="flex items-center mb-3 space-x-3">
+                        <i data-lucide="briefcase" class="w-8 h-8 text-blue-400"></i>
+                        <h3 class="text-xl font-bold text-white">核心職位與集團背景</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-400 list-disc list-inside ml-4">
+                        <li>**企業領導：** 一宇橙數位設計/錦田雲端科技 創辦人/總經理 (12年資)</li>
+                        <li>**教育推動：** 嘉義市興華中學董事</li>
+                        <li>**集團成員：** 王宇集團 事業群核心成員</li>
+                        <li>**願景：** AI+XR驅動產業數位轉型，將在地設計能量推向國際。</li>
+                    </ul>
+                </div>
+
+                <!-- 卡片 2: 專業資歷與全球影響力 -->
+                <div class="bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-gray-700">
+                    <div class="flex items-center mb-3 space-x-3">
+                        <i data-lucide="globe" class="w-8 h-8 text-red-400"></i>
+                        <h3 class="text-xl font-bold text-white">專業資歷與全球影響力</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-400 list-disc list-inside ml-4">
+                        <li>**技術深度：** 累積逾**7,000小時**數位輔導經驗、完成逾**1,500件**專案。</li>
+                        <li>**技術範疇：** 專精於 IoT、XR (AR/VR)、Ai數位應用與互動多媒體開發。</li>
+                        <li>**國際市場：** 業務版圖橫跨亞洲**5國**（中、日、港、馬來西亞、越南）。</li>
+                        <li>**教育背景：** 朝陽科技大學視覺傳達設計系數位組。</li>
+                    </ul>
+                </div>
+                
+                <!-- 卡片 3: 德行與實踐精神 -->
+                <div class="bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-gray-700">
+                    <div class="flex items-center mb-3 space-x-3">
+                        <i data-lucide="handshake" class="w-8 h-8 text-yellow-400"></i>
+                        <h3 class="text-xl font-bold text-white">德行與社會實踐</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        從工程師到企業家，堅持**誠信、卓越、創新**的核心價值。以活潑開朗、圓融正直的態度，將技術熱情投入**基層服務**，透過科技普惠，實踐對國家社會的愛與貢獻。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 傑出成就 (Achievement) - 突出產品圖片與榮譽 -->
+    <section id="achievement" class="py-16 sm:py-24 bg-[#0b111e]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center mx-auto">傑出成就 | 數位科技與教育的領導者</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-10 reveal">
+                
+                <!-- 資訊區塊 (榮譽與創新) - 提升層次感 -->
+                <div class="bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-blue-500">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-4 border-b border-blue-700 pb-2 flex items-center space-x-2">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                        <span>核心榮譽與國際獎項</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-400 list-disc list-inside ml-4">
+                        <li class="font-semibold text-white">**連續四年（2021~2024）**獲選 **TAIWAN EDTECH 50**。</li>
+                        <li class="font-semibold text-white">經濟部中小企業處 **SBIR卓越貢獻獎/產業貢獻獎** (2015)。</li>
+                        <li class="font-semibold text-white">榮獲中華民國數位學習學會**三項學習科技金質獎** (2017)。</li>
+                        <li>**兩岸青年創意創業大賽**總決賽三等獎 (嘻遊記XR文旅平台/XR數字密室逃脫)。</li>
+                        <li>**全國網頁設計比賽**社會組特優獎 (2007) 及優等獎 (2005)。</li>
+                        <li>**嘉義市學生美展**西畫類第一名。</li>
+                    </ul>
+                </div>
+
+                <!-- 圖片區塊 (產品實景) -->
+                <div class="rounded-xl shadow-2xl overflow-hidden card-hover border border-blue-500">
+                    <img class="w-full h-auto object-cover" 
+                         src="https://placehold.co/600x400/1e3a8a/93c5fd?text=QuestCloud+AR+互動教學+500+支動畫" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e3a8a/93c5fd?text=QuestCloud+AR+互動教學';"
+                         alt="QuestCloud 數位學習平台及AR教學應用">
+                </div>
+                
+                <!-- 底部新增產品細節 -->
+                <div class="lg:col-span-2 bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-blue-700 mt-4">
+                    <h4 class="text-xl font-bold text-white mb-2 flex items-center space-x-2">
+                        <i data-lucide="code" class="w-5 h-5 text-red-400"></i>
+                        <span>核心產品與市場策略</span>
+                    </h4>
+                    <p class="text-gray-400 mt-2">
+                        核心產品包括：**QuestCloud數位學習平台**（涵蓋國高中自然科500支互動動畫）、**教育密室逃脫遊戲**（AR擴增實境結合化學/物理/數學知識）。業務成功拓展至亞洲5國市場，海外業績佔比達**35%**，有效提升台灣數位創意產業的國際形象。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 基層奉獻 (Contribution) - 突顯公益事蹟與地方連結 -->
+    <section id="contribution" class="py-16 sm:py-24 bg-[#0b111e]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center mx-auto">基層奉獻 | 以科技之力服務社會</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 reveal">
+
+                <!-- 圖片區塊 (左 - 地方/公益實景) -->
+                <div class="rounded-xl shadow-2xl overflow-hidden card-hover border border-yellow-500">
+                    <img class="w-full h-auto object-cover" 
+                         src="https://placehold.co/600x400/854d0e/fde68a?text=高齡服務+與+攝影棚捐贈" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/854d0e/fde68a?text=高齡服務+與+攝影棚捐贈';"
+                         alt="高齡社區數位列車行動計劃及數位攝影棚捐贈實景">
+                </div>
+
+                <!-- 資訊區塊 (右) - 提升層次感 -->
+                <div class="bg-[#101725] p-6 rounded-xl shadow-xl card-hover border border-yellow-500">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-3 flex items-center space-x-2">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                        <span>社會回饋與公益推動</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-400 list-disc list-inside ml-4">
+                        <li class="font-semibold text-white">**高齡數位列車：** 發起行動計劃，兩年內走訪嘉義**26處**社區/長照據點，縮小世代數位落差。</li>
+                        <li class="font-semibold text-white">**公益捐贈：** 捐贈嘉義市警察局、崇文國小等共**3座數位攝影棚/智慧教室**，支持基層數位教育與公共宣導。</li>
+                        <li>**地方要職：** 擔任嘉義市青創輔導業師、工商發展策進會委員等，積極參與地方建設。</li>
+                        <li>**經費整合：** 主導3項中央/地方補助案，累積經費逾**5,000萬元**，用於地方產業升級與智慧觀光。</li>
+                        <li>**教育推廣：** 擔任多所大專院校業界講師，並舉辦 **AI親子共學營**。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 推薦人致敬 (Testimonial) -->
+    <section class="py-12 bg-blue-600/30 border-t border-b border-blue-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-white text-center reveal">
+            <h3 class="text-2xl font-bold mb-4 text-blue-300">— 推薦人致敬 —</h3>
+            <blockquote class="text-xl italic font-light mb-4 text-gray-200">
+                「張惟翔先生不僅以AI/XR技術驅動教育科技創新，獲頒多項國際殊榮，更將其數位專業深入基層。張先生主導多項智慧城鄉計畫（逾5,000萬元），並親自推動「高齡數位列車」，成功縮小世代數位落差。他以科技力實踐對社會的愛與奉獻，是基層貢獻的卓越典範。」
+            </blockquote>
+            <p class="font-semibold text-lg text-white">
+                — 王宇董事長 | 王宇集團
+            </p>
+        </div>
+    </section>
+
+    <!-- 聯繫方式 (Contact) -->
+    <footer id="contact" class="py-16 bg-[#080d15] border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center mx-auto text-white">聯繫方式</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center text-gray-400 mt-10 reveal">
+                <div>
+                    <h4 class="text-xl font-bold mb-3 text-yellow-500 flex items-center justify-center space-x-2"><i data-lucide="mail" class="w-5 h-5"></i><span>電子郵件</span></h4>
+                    <p class="hover:text-white transition duration-300">designwin@hotmail.com</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-3 text-yellow-500 flex items-center justify-center space-x-2"><i data-lucide="phone" class="w-5 h-5"></i><span>電話</span></h4>
+                    <p>0910505375 | (05)2223-562</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-3 text-yellow-500 flex items-center justify-center space-x-2"><i data-lucide="globe" class="w-5 h-5"></i><span>公司官網</span></h4>
+                    <p><a href="https://ouorange.com" target="_blank" class="hover:text-white transition duration-300">一宇橙數位設計</a></p>
+                    <p><a href="https://jt-qc.com" target="_blank" class="hover:text-white transition duration-300">錦田雲端科技</a></p>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-12 text-sm">&copy; 2025 張惟翔 Vincent Chang | 數位科技精品實踐家</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Smooth Scroll and Scroll Reveal Animation -->
+    <script>
+        // Smooth Scroll Implementation
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 只處理內部連結
+                    if (this.hash !== "") {
+                        e.preventDefault();
+                        const hash = this.hash;
+                        const targetElement = document.querySelector(hash);
+                        
+                        // 使用 window.scrollTo 實現平滑滾動
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 64, // 減去導航列的高度 (h-16 = 64px)
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 初始化 Lucide Icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Scroll Reveal Animation Setup
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            // 延遲載入以確保平滑度
+            setTimeout(() => {
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1, // Start animation when 10% of the element is visible
+                });
+
+                revealElements.forEach(element => {
+                    observer.observe(element);
+                });
+            }, 100); // 延遲 100ms 啟動滾動動畫，避免頁面載入時過度卡頓
+        });
+    </script>
+
+</body>
+</html>
